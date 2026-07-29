@@ -1,0 +1,22 @@
+logging:
+  component-name: msa-base-resilience
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: always
+  tracing:
+    sampling:
+      probability: 1.0
+    baggage:
+      remote-fields:
+        - correlationId
+      correlation:
+        fields:
+          - correlationId

@@ -1,0 +1,206 @@
+{
+  "info": {
+    "_postman_id": "resilience-service-collection",
+    "name": "Resilience Service",
+    "description": "Colección para probar el endpoint /api/resilience/execute del servicio msa-base-resilience.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "circuit-breaker",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Correlation-Id",
+            "value": "{{$guid}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\":\"circuit-breaker\"}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/resilience/execute",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "resilience", "execute"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "retry",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\":\"retry\"}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/resilience/execute",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "resilience", "execute"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "bulkhead",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\":\"bulkhead\"}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/resilience/execute",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "resilience", "execute"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "rate-limiter",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\":\"rate-limiter\"}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/resilience/execute",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "resilience", "execute"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "timeout",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\":\"timeout\"}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/resilience/execute",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "resilience", "execute"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "fallback",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\":\"fallback\"}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/resilience/execute",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "resilience", "execute"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "unknown pattern",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\":\"otro\"}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/resilience/execute",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "resilience", "execute"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "invalid pattern",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\":\"\"}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/api/resilience/execute",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8080",
+          "path": ["api", "resilience", "execute"]
+        }
+      },
+      "response": []
+    }
+  ]
+}
