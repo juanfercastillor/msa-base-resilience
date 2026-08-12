@@ -20,14 +20,38 @@ repositories {
 dependencies {
     implementation 'org.springframework.boot:spring-boot-starter-web'
     implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'org.springframework.retry:spring-retry:2.0.13'
+    implementation 'org.aspectj:aspectjweaver:1.9.25.1'
     implementation 'net.logstash.logback:logstash-logback-encoder:9.0'
     implementation 'org.springframework.boot:spring-boot-micrometer-tracing-brave'
     implementation 'io.micrometer:micrometer-tracing-bridge-brave'
     runtimeOnly 'io.micrometer:micrometer-registry-prometheus'
 
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'io.karatelabs:karate-junit5:1.5.2'
+    testImplementation 'org.wiremock:wiremock-standalone:3.9.1'
+}
+
+sourceSets {
+    test {
+        resources {
+            srcDir file('src/test/java')
+            exclude '**/*.java'
+        }
+    }
 }
 
 tasks.named('test') {
     useJUnitPlatform()
+    exclude '**/ResilienceApiTest.class'
+}
+
+tasks.register('karateTest', Test) {
+    description = 'Runs Karate API automation tests against a running instance of the application.'
+    group = 'verification'
+    useJUnitPlatform()
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    include 'com/resilience/ResilienceApiTest.class'
+    outputs.upToDateWhen { false }
 }

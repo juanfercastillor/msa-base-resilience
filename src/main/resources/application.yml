@@ -1,6 +1,43 @@
 logging:
   component-name: msa-base-resilience
 
+remote:
+  service:
+    url: http://localhost:9090
+    connect-timeout: 2s
+    read-timeout: 2s
+    retry:
+      max-attempts: 3
+      backoff-millis: 500
+      exponential:
+        max-attempts: 3
+        initial-interval-millis: 500
+        multiplier: 2.0
+        max-interval-millis: 5000
+      exponential-jitter:
+        max-attempts: 3
+        initial-interval-millis: 500
+        multiplier: 2.0
+        max-interval-millis: 5000
+
+fallback:
+  investments:
+    - period: 1
+      amount: 1000.0
+      rate: 0.05
+    - period: 3
+      amount: 3000.0
+      rate: 0.075
+    - period: 6
+      amount: 6000.0
+      rate: 0.10
+    - period: 12
+      amount: 12000.0
+      rate: 0.125
+    - period: 24
+      amount: 24000.0
+      rate: 0.15
+
 management:
   endpoints:
     web:

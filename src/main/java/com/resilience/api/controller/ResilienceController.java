@@ -1,7 +1,7 @@
-package com.resilience.controller;
+package com.resilience.api.controller;
 
-import com.resilience.model.PatternRequest;
-import com.resilience.model.PatternResponse;
+import com.resilience.api.request.PatternRequest;
+import com.resilience.api.response.PatternResponse;
 import com.resilience.service.ResilienceService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;

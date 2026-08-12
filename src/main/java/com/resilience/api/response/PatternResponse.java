@@ -1,4 +1,4 @@
-package com.resilience.model;
+package com.resilience.api.response;
 
 public record PatternResponse(String patternId, String status) {
 }
